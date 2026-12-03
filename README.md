@@ -167,6 +167,8 @@ python -m backlot open <project-id>     # one production's live board
 python scripts/backlot_simulate_run.py  # no production yet? watch a simulated one live
 ```
 
+For phone access from a Codespace, see the [Backlot Android/Codespaces guide](backlot/README.md#github-codespaces-and-android).
+
 And when a run is done, hit **▶ REPLAY RUN** — the whole production replays from its timestamps, scrubbable end to end. See [`backlot/README.md`](backlot/README.md) for how it works.
 
 ---

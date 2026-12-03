@@ -203,6 +203,41 @@ class TestBacklotHostValidation:
         )
         assert response.status_code == 400
 
+    def test_accepts_codespaces_forwarded_host_in_codespaces(self, projects_root, monkeypatch):
+        monkeypatch.setenv("CODESPACES", "true")
+
+        async def no_watch():
+            return None
+
+        monkeypatch.setattr(server_mod, "_watch_projects", no_watch)
+        with TestClient(server_mod.create_app(), base_url="http://127.0.0.1:4750") as c:
+            response = c.get(
+                "/api/health",
+                headers={"Host": "openmontage-4750.app.github.dev"},
+            )
+            rejected = c.get(
+                "/api/health",
+                headers={"Host": "attacker.example"},
+            )
+
+        assert response.status_code == 200
+        assert rejected.status_code == 400
+
+    def test_rejects_codespaces_host_outside_codespaces(self, projects_root, monkeypatch):
+        monkeypatch.delenv("CODESPACES", raising=False)
+
+        async def no_watch():
+            return None
+
+        monkeypatch.setattr(server_mod, "_watch_projects", no_watch)
+        with TestClient(server_mod.create_app(), base_url="http://127.0.0.1:4750") as c:
+            response = c.get(
+                "/api/health",
+                headers={"Host": "openmontage-4750.app.github.dev"},
+            )
+
+        assert response.status_code == 400
+
 
 class TestBacklotPerformanceBudgets:
     def test_projects_and_state_stay_within_loose_budgets(self, client, projects_root):

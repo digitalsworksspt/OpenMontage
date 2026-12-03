@@ -43,6 +43,32 @@ python scripts/backlot_simulate_run.py          # live demo run (~1 min)
 python -m backlot open backlot-demo-run
 ```
 
+## GitHub Codespaces and Android
+
+The repository's Dev Container installs the supported Python and Node runtimes,
+FFmpeg, and the Remotion browser, prepares the project on first creation, and
+forwards Backlot on private port `4750`. In a Codespace, start the board in a
+terminal:
+
+```bash
+source .venv/bin/activate
+python -m backlot serve --host 0.0.0.0 --port 4750
+```
+
+In the Codespaces **Ports** tab, open or copy the private forwarded URL for
+port `4750`, then visit it in Chrome on Android. The library at `/` lists
+productions; a project's board is at `/p/<project-id>`. Backlot's forwarded
+host validation allows `*.app.github.dev` only when it detects the Codespaces
+environment. The default local host allow list remains unchanged; setting
+`BACKLOT_ALLOWED_HOSTS` explicitly overrides it.
+
+Open the Codespace in the browser-based VS Code editor to use Copilot Chat.
+The Copilot extensions are recommended by the Dev Container; GitHub
+authentication and a Copilot entitlement are still required. For production
+without paid generation services, instruct Copilot to use only local/free
+tools and not to use API keys or credit-based providers. Backlot itself is
+read-only and does not generate video.
+
 ## Series
 
 Several projects can be episodes of one show. Add an optional `series` label

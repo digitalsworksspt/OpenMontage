@@ -1,0 +1,31 @@
+{
+  "name": "OpenMontage",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "22.23.4"
+    }
+  },
+  "containerEnv": {
+    "BACKLOT_HOST": "0.0.0.0"
+  },
+  "forwardPorts": [4750],
+  "portsAttributes": {
+    "4750": {
+      "label": "OpenMontage Backlot",
+      "onAutoForward": "notify",
+      "visibility": "private"
+    }
+  },
+  "onCreateCommand": "make setup && cd remotion-composer && npx remotion browser ensure",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "GitHub.copilot",
+        "GitHub.copilot-chat"
+      ]
+    }
+  }
+}

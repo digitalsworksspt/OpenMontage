@@ -1,3 +1,8 @@
+---
+name: backlot
+description: backlot
+disable-model-invocation: true
+---
 # /backlot — open the living storyboard
 
 Open the Backlot board (browser UI showing pipeline stages, script, scene plan, and generated assets live) for the requested project:

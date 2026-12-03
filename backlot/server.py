@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import os
 import time
 from contextlib import asynccontextmanager, suppress
 from pathlib import Path
@@ -314,8 +315,17 @@ def create_app() -> FastAPI:
         return response
 
     # Loopback binding alone does not prevent browser DNS-rebinding requests.
+    configured_hosts = os.environ.get("BACKLOT_ALLOWED_HOSTS")
+    if configured_hosts is None:
+        allowed_hosts = ["127.0.0.1", "localhost"]
+        if os.environ.get("CODESPACES", "").lower() == "true":
+            allowed_hosts.append("*.app.github.dev")
+    else:
+        allowed_hosts = [host.strip() for host in configured_hosts.split(",") if host.strip()]
+    if not allowed_hosts:
+        raise ValueError("BACKLOT_ALLOWED_HOSTS must contain at least one host")
     app.add_middleware(
-        TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost"], www_redirect=False,
+        TrustedHostMiddleware, allowed_hosts=allowed_hosts, www_redirect=False,
     )
     return app
 
